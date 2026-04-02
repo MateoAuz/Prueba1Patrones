@@ -22,9 +22,21 @@ public class Appointment
         }
 
         PatientId = patientId;
-        DentistId = dentis=
+        DentistId = dentistId;
+        DentalOfficeId = dentalOfficeId;
+        TimeInterval = timeInterval;
+        Status = AppointmentStatus.Scheduled;
+        Id = Guid.CreateVersion7();
     }
 
+    public void Complete()
+    {
+        if (Status != AppointmentStatus.Scheduled)
+        {
+            throw new BusinessRuleException(
+                $"Solo puede ser completada una cita programada");
+        }
 
+    }
 
 }
