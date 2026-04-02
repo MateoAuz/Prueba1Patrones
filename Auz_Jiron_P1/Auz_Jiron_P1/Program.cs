@@ -29,6 +29,17 @@ public class Appointment
         Id = Guid.CreateVersion7();
     }
 
+    public void Cancel()
+    {
+        if (Status != AppointmentStatus.Scheduled)
+        {
+            throw new BusinessRuleException(
+                $"Solo se puede cancelar una cita programada");
+        }
+
+        Status = AppointmentStatus.Cancelled;
+    }
+
     public void Complete()
     {
         if (Status != AppointmentStatus.Scheduled)
@@ -37,6 +48,7 @@ public class Appointment
                 $"Solo puede ser completada una cita programada");
         }
 
+        Status = AppointmentStatus.Completed;
     }
 
 }
